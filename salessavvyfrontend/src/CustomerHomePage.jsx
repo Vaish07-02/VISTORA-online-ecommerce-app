@@ -1,3 +1,4 @@
+import API_BASE_URL from "./api";
 import { HexaBanner, HexaExtras } from './HexaSections';
 import React, { useState, useEffect } from 'react';
 import { CategoryNavigation } from './CategoryNavigation';
@@ -24,7 +25,7 @@ export default function CustomerHomePage() {
   const fetchProducts = async (category = '') => {
     try {
       const response = await fetch(
-        `http://localhost:9090/api/products${category ? `?category=${category}` : '?category=Shirts'}`, 
+        `${API_BASE_URL}/api/products${category ? `?category=${category}` : '?category=Shirts'}`, 
         { credentials: 'include' } // Include authToken as a cookie
       );
       const data = await response.json();
@@ -45,7 +46,7 @@ export default function CustomerHomePage() {
   const fetchCartCount = async () => {
     setIsCartLoading(true); // Set loading state
     try {
-      const response = await fetch(`http://localhost:9090/api/cart/items/count?username=${username}`, {
+      const response = await fetch(`${API_BASE_URL}/api/cart/items/count?username=${username}`, {
         credentials: 'include', // Include authToken as a cookie
       });
       const count = await response.json();
@@ -69,7 +70,7 @@ export default function CustomerHomePage() {
       return;
     }
     try {
-      const response = await fetch('http://localhost:9090/api/cart/add', {
+      const response = await fetch(API_BASE_URL + '/api/cart/add', {
         credentials: 'include',
         method: 'POST',
         body: JSON.stringify({ username, productId }), // Include username and productId in the request
